@@ -515,12 +515,12 @@ row-gap: var(--space-32px);
 #weather-details-container{
 display: grid;
 
-grid-template-columns: 50% 50%;
+grid-template-columns: repeat(2, 1fr);
 gap: var(--space-16px);
 
 }
 #weather-details-container div{
-  width: 163.5px;
+
   height: 118px;
 
   
@@ -547,13 +547,13 @@ gap: var(--space-16px);
 
 #daily-forecast-container .weather-cards{
 display: grid;
-grid-template-columns: repeat(3, 103.66px);
+grid-template-columns: repeat(3, 1fr);
 gap: var(--space-16px);
 }
 
 #daily-forecast-container .weather-card{
 background-color: var(--neutral-800);
-width: 103.66px;
+/* width: 103.66px; */
 height: 165px;
 padding: var(--space-16px) var(--space-10px);
 
@@ -701,18 +701,74 @@ LARGE SCREENS
 */
 
 /* * Extra small devices (phones, 600px and down) */
-@media only screen and (max-width: 600px){}
+@media only screen and (max-width: 600px){
+
+}
 
 /* Small devices (portrait tablets and large phones, 600px and up) */
 @media only screen and (min-width: 600px){}
 
 /* Medium devices (landscape tablets, 768px and up) */
-@media only screen and (min-width: 768px){}
+@media only screen and (min-width: 768px){
+#search-section{  
+  flex-direction: row;
+  justify-content: center;
+  row-gap: var(--space-12px);
+  column-gap: var(--space-16px);
+  margin-inline: auto;
+}
+#search-section div {
+  width: 80%;
+}
+
+#search-section label{ 
+  width: 20%;
+max-width: 114px;
+}
+
+#weather-details-container{
+
+
+grid-template-columns: repeat(4, 1fr);
+gap: var(--space-20px);
+}
+
+#daily-forecast-container .weather-cards{
+  grid-template-columns: repeat(7, 1fr);
+  column-gap: var(--space-16px);
+
+}
+}
 
 /* Large devices (laptops/desktops, 992px and up) */
-@media only screen and (min-width: 992px){}
+@media only screen and (min-width: 992px){
+  #search-section div {
+  width: 526px;
+}
+
+ 
+#search-section div {
+  /* border: 2px solid gold; */
+  width: 526px;
+}
+
+#search-section label{ 
+  width: 114px;
+}
+}
 
 /* Extra large devices (large laptops and desktops, 1200px and up) */
-@media only screen and (min-width: 1200px){}*/
+@media only screen and (min-width: 1200px){
+
+  #content-container{
+/* border: 2px solid red; */
+
+flex-direction: row;
+justify-content: center;
+column-gap: var(--space-48px);
+
+}
+
+}
 
 

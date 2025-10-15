@@ -273,11 +273,12 @@ TYPOGRAPHY
   }
 
   .units-drop-down  .measurement-system-list {
-    height: 412px;
     width: 214px;
+    height: auto;
 
     position: absolute;
-    right: 0;
+    right: var(--space-16px);
+    top: 68px;
     z-index: 999;
 
     border-radius: var(--radius-12);
@@ -313,6 +314,7 @@ TYPOGRAPHY
 
 .measurement-system-list .line{
    border-top: 1px solid var(--neutral-600);
+   margin-top: var(--space-4px);
 }
   
 .measurement-system-list li{
@@ -353,10 +355,33 @@ main h1{
 
 #search-section{
   /* border: 2px solid; */
+  position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
   row-gap: var(--space-12px);
+}
+
+#search-section #search-drop-down {
+position: absolute;
+width: 100%;
+top:68px ;
+background-color: var(--neutral-800);
+border-radius: var(--neutral-700);
+border-radius: var(--radius-12);
+padding: 8;
+z-index:999;
+
+display: flex;
+flex-direction: column;
+gap: 4px;
+
+display: none;
+}
+
+#search-drop-down li{
+  padding: var(--space-10px) var(--space-8px);
+  border-radius: var(--radius-8);
 }
 
 #search-section input[type="text"]{
@@ -376,7 +401,6 @@ main h1{
   color: var(--neutral-200);
   margin-left: 20px;
 
-  ;
 }
 
 #search-section #search-bar{
@@ -467,8 +491,12 @@ row-gap: var(--space-32px);
 
 #weather-info-container .bottom p{
   width: fit-content;
+
 }
 
+#weather-info-container .bottom p sup{
+  vertical-align: 44px; 
+}
 
 .lhs-top{
   display: flex;
@@ -643,6 +671,7 @@ transition: all 0.2s;
 
 sup{
 font-size: 0.5em;
+/* vertical-align: 2ex;  */
 }
 /*
 =================================

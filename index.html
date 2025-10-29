@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon.ico">
   <link rel="stylesheet" href="styles.css">
 
-  <script src="./index.js" defer ></script>
+  <script src="./js/index.js" defer type="module"></script>
   
   <title>Frontend Mentor | Weather app</title>
 
@@ -71,13 +71,13 @@
       <div><input type="text" name="search-bar" id="search-bar" class="text-preset-5-medium " placeholder="Search for a place...">
       
       </div>
-      <label for="search-bar"><button class="text-preset-5-medium">Search</button></label>
+      <label for="search-bar"><button id="search-btn" class="text-preset-5-medium">Search</button></label>
 
       <ul id="search-drop-down">
+        <!-- <li>City Name</li>
         <li>City Name</li>
         <li>City Name</li>
-        <li>City Name</li>
-        <li>City Name</li>
+        <li>City Name</li> -->
       </ul>
     </section>
 
@@ -86,40 +86,42 @@
       <section id="lhs">
         <div class="lhs-top">
       <article id="weather-info-container">
+        <div id="weather-info-container-overlay"> </div>
         <div class="location-date-info">
-          <h4 class="text-preset-4">Berlin, Germany</h4>
-          <h6 class="text-preset-6">Tuesday, Aug 5, 2025</h6>
+          <h4 id="location-name" class="text-preset-4">Berlin, Germany</h4>
+          <h6 id="date" class="text-preset-6">Tuesday, Aug 5, 2025</h6>
         </div>
+        
 
         <div class="bottom">
           <div class="temperature-icon">
             <img class="sunny-img" width="120" height="100" src="./assets/images/icon-sunny.webp" alt="a sunny icon">
 
           </div>
-          <p class="text-preset-1">68 <sup>o</sup></p>
+          <p id="current-temperature-large-print"  class="text-preset-1">68 <sup>o</sup></p>
         </div>
       </article>
 
       <article id="weather-details-container">
 
          <div class="feels-like">
-          <p class="text-preset-6"> Feels like</p>
-          <p class="text-preset-3">64 <sup>o</sup></p>
+          <p  class="text-preset-6"> Feels like</p>
+          <p id="apparent-temp-value" class="text-preset-3">64 <sup>o</sup></p>
         </div>
 
         <div class="humidity">
           <p class="text-preset-6"> Humidity</p>
-          <p class="text-preset-3">46<span>%</span></p>
+          <p id="humidity-value" class="text-preset-3">46<span>%</span></p>
         </div>
 
          <div class="wind">
-          <p class="text-preset-6"> Wind</p>
-          <p class="text-preset-3">9 <span>mph</span></p>
+          <p  class="text-preset-6"> Wind</p>
+          <p id="wind-value" class="text-preset-3">9 <span>mph</span></p>
         </div>
 
          <div class="precipitation">
           <p class="text-preset-6"> Precipitation</p>
-          <p class="text-preset-3">0 <span>in</span></p>
+          <p id="precipitation-value" class="text-preset-3">0 <span>in</span></p>
         </div>
       </article>
       </div>
@@ -128,12 +130,13 @@
         <h5 class="text-preset-5">Daily forecast</h5>
         <div class="weather-cards">
         <div class="weather-card">
-          <p class="day text-preset-6">Tue</p>
+          <p id="df-day"
+          class="day text-preset-6">Tue</p>
           <div class="weather-icon"><img width="60" height="60" src="./assets/images/icon-rain.webp" alt="icon indicating rain"></div>
         
         <div class="temperature-range text-preset-7">
-          <span>68<sup>o</sup></span>  
-          <span>57<sup>o</sup></span>
+          <span class="df-max-temp">68<sup>o</sup></span>  
+          <span class="df-min-temp">57<sup>o</sup></span>
         </div>
 
         </div>
@@ -234,13 +237,13 @@
             </button>
 
             <ul id="days-drop-down" class="text-preset-7">
-              <li><a href="">Monday</a></li>
-              <li><a href="">Teusday</a></li>
-              <li><a href="">Wednesday</a></li>
-              <li><a href="">Thursday</a></li>
-              <li><a href="">Friday</a></li>
-              <li><a href="">Saturday</a></li>
-              <li><a href="">Sunday</a></li>
+              <li id="Mon">Monday</li>
+              <li id="Tue">Tuesday</li>
+              <li id="Wed">Wednesday</li>
+              <li id="Thu">Thursday</li>
+              <li id="Fri">Friday</li>
+              <li id="Sat">Saturday</li>
+              <li id="Sun">Sunday</li>
             </ul>
           </div>
           </header>

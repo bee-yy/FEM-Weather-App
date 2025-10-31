@@ -5,7 +5,7 @@
 //=======================
 //Imports
 //=======================
-import { showLoadingUI1, hideLoadingUI1 } from "./uiInteractions.js";
+import { showLoadingUI1, hideLoadingUI1,showNoResultsUI,APIErrorUI} from "./uiInteractions.js";
 
 
 
@@ -22,13 +22,25 @@ async function fetchCityCoordinates(cityName){
   try{
      //UI to show while data is loading
     showLoadingUI1()
-    await sleep(3000);
+    // await sleep(3000);
     const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=1&language=en&format=json`)
+
 
     if(!response.ok){
       throw new Error(`Response Status:${response.status}`)
     }
     const data = await response.json();
+
+    //Handle no result cases
+
+    if(!data.results || data.results.length === 0){
+      showNoResultsUI();
+      return null;
+    }
+
+    // contentContainerOverlay.style.display = "none";
+
+    
     // console.log("data", data);
 
     //Extract latitude, longitude and country
@@ -41,7 +53,8 @@ async function fetchCityCoordinates(cityName){
     
   }
   catch(error){
-    console.error(error.message);
+    console.error("Network Error", error);
+    APIErrorUI()
   }
   
 
@@ -59,8 +72,6 @@ async function fetchBasicWeatherData(longitude, latitude, temperatureMeasurement
 
   try {
    
-
-
 const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&temperature_unit=${temperatureMeasurementUnit}&wind_speed_unit=${windspeedMeasurementUnit}&precipitation_unit=${precipitationMeasurementUnit}&hourly=temperature_2m&hourly=apparent_temperature&hourly=wind_speed_10m&hourly=relative_humidity_2m&hourly=precipitation`)
 if(!response.ok){
 throw new Error(`Response Status: ${response.status}`)

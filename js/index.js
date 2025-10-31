@@ -15,6 +15,7 @@ const impericalSystem = document.querySelector("#measurements-unit-toggle1");
 const metricSystem =  document.querySelector("#measurements-unit-toggle2");
 const list1 = document.querySelector("#list-1");
 const list2 = document.querySelector("#list-2");
+let retryButton = document.querySelector("#retry-btn")
 
 
 const daysDropDown = document.querySelector("#days-drop-down");
@@ -164,7 +165,15 @@ document.querySelector("#search-drop-down").style.display = "none";
     //clear input
   searchInput.value = "";
 
-  let {latitude,longitude,country,timezone} = await fetchCityCoordinates(cityName);
+ const cityData = await fetchCityCoordinates(cityName);
+
+ //error handling
+ if(!cityData){
+  return;
+ }
+
+    let {latitude,longitude,country,timezone} = cityData;
+
   latitudeValue = latitude;
   longitudeValue = longitude;
   
@@ -278,7 +287,10 @@ async function handleHourlyForecastDropDown(event){
 //update UI for city name 
 //========================
 function updateCityName(cityName, country){
-    document.querySelector("#location-name").textContent = `${cityName}, ${country}`
+
+  let capitalizedCityName = cityName.charAt(0).toUpperCase() + cityName.slice(1);
+  console.log(capitalizedCityName);
+    document.querySelector("#location-name").textContent = `${capitalizedCityName}, ${country}`
 
 }
 
@@ -448,6 +460,10 @@ const totalHoursEachDay = 24;
 }
 }
 
+function reloadPage(){
+  location.reload();
+}
+
 //=======================
 //HELPER FUNCTIONS
 //========================
@@ -458,6 +474,7 @@ function getWeekDay(date){
   return weekday;
 
 }
+
 
 
 //EVENT LISTENERS
@@ -481,3 +498,5 @@ showSearchList();
 
 });
 daysDropDown.addEventListener("click", handleHourlyForecastDropDown);
+
+retryButton.addEventListener("click", reloadPage)

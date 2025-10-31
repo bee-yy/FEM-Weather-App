@@ -435,11 +435,28 @@ display: none;
 
 #content-container{
 /* border: 2px solid red; */
-
+position: relative;
 display: flex;
 flex-direction: column;
 row-gap: var(--space-32px);
+}
 
+#content-container-overlay{
+position: absolute;
+width: 100%;
+height: 100%;
+
+top: -2px;
+z-index: 9999;
+
+background-color: var(--neutral-900);
+text-align: center;
+
+display: none;
+}
+
+#content-container-overlay p{
+  margin-top: var(--space-16px);
 
 }
 
@@ -471,7 +488,7 @@ height: 100%;
 
 position: absolute;
 top: 0;
-z-index: 99999;
+z-index: 99;
 
 background: url("./assets/images/Loading\ Container.png") no-repeat center center;
 background-color: var(--neutral-700);
@@ -703,6 +720,46 @@ transition: all 0.2s;
 sup{
 font-size: 0.5em;
 /* vertical-align: 2ex;  */
+}
+
+main{
+  position: relative;
+}
+#api-error-overlay{
+  
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--neutral-900);
+  padding-top: var(--space-64px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-24px);
+  z-index: 999;
+
+  display: none;
+}
+
+.error-icon-wrapper{
+  margin-top: var(--space-40px);
+  object-fit: cover;
+}
+
+#retry-btn{
+  width: 98px;
+  height: 43px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: var(--space-10px);
+
+  background-color: var(--neutral-800);
+  border-radius: var(--space-8px);
 }
 /*
 =================================

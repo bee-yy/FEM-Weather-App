@@ -290,6 +290,9 @@ TYPOGRAPHY
     display: flex;
     flex-direction: column;
     justify-content: space-around;
+    
+    cursor: pointer;
+
   }
 
   #list-2{
@@ -320,7 +323,9 @@ TYPOGRAPHY
 .measurement-system-list li{
   display: flex;
   justify-content: space-between;
-   padding: var(--space-8px) var(--space-10px);
+  padding: var(--space-8px) var(--space-10px);
+  cursor: pointer;
+
 }
 
 .measurement-system-list .highlighted-item{
@@ -672,6 +677,7 @@ padding: var(--space-8px);
 display: none;
 
 transition: all 0.2s;
+cursor: pointer;
 
 
 }
@@ -775,12 +781,26 @@ BACKGROUND/IMAGES/COLORS
 ACTIVE-STATES
 =============
 */
-/* #days-drop-down li:hover{
+ #days-drop-down li:hover,.measurement-system-list li:hover{
   background-color: var(--neutral-700);
   border: 1px solid var(--neutral-600);
   border-radius: var(--radius-8);
-} */
+} 
 
+#search-btn:hover{
+  background-color: var(--blue-700);
+}
+
+
+ #search-section #search-bar:focus{
+  outline: 2px solid var(--neutral-0); /* outline instead of border */
+  outline-offset: 4px;
+}
+
+#search-btn:focus{
+outline: 2px solid var(--blue-500);
+outline-offset: var(--space-4px);
+}
 
 /*
 =====================================

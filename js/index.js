@@ -225,6 +225,8 @@ async function handleHourlyForecast(weekDay){
 //update current day 
   const currentDayText = document.querySelector(".current-day");
   currentDayText.textContent = `${daysMap[weekDay]}`
+
+  
     const data =  await fetchHourlyForecastData(longitudeValue,latitudeValue,dateDateObj[weekDay],temperatureMeasurementUnit);
     // console.log(longitudeValue,latitudeValue,dateDateObj[weekDay]);
     // console.log(data);
@@ -249,7 +251,9 @@ async function handleHourlyForecast(weekDay){
 async function handleHourlyForecastDropDown(event){
 
   // close the dropdown
-  document.querySelector("#days-drop-down").style.display = "none";
+  handleDaysDropDown();
+  // document.querySelector("#days-drop-down").style.display = "none";
+
 
   
   let day = event.target.id;
@@ -461,7 +465,7 @@ const totalHoursEachDay = 24;
 }
 
 function reloadPage(){
-  location.reload();
+  location.reload()
 }
 
 //=======================
@@ -500,3 +504,5 @@ showSearchList();
 daysDropDown.addEventListener("click", handleHourlyForecastDropDown);
 
 retryButton.addEventListener("click", reloadPage)
+
+

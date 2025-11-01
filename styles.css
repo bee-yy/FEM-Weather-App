@@ -849,6 +849,14 @@ gap: var(--space-20px);
   column-gap: var(--space-16px);
 
 }
+
+.units-drop-down .measurement-system-list {
+    width: 214px;
+    height: auto;
+    position: absolute;
+    right: var(--space-112px);
+    top: 100px;
+  }
 }
 
 /* Large devices (laptops/desktops, 992px and up) */
